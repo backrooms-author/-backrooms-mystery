@@ -5,23 +5,113 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<title>后室：漫漫长路</title>
+<title>M.E.G. DATABASE SYSTEM</title>
 
 <style>
 
+* {
+    box-sizing: border-box;
+}
+
 body {
-    background: #171713;
-    color: #ded8bd;
-    font-family: "Microsoft YaHei", sans-serif;
-    text-align: center;
+    background: #11130f;
+    color: #d6d2b8;
+    font-family: "Courier New", monospace;
     margin: 0;
+    text-align: center;
+}
+
+/* 密码入口 */
+
+#login {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+.login-box {
+    width: 100%;
+    max-width: 520px;
+    padding: 45px 30px;
+    background: #1b1e18;
+    border: 1px solid #68664c;
+    box-shadow: 0 0 30px #000;
+}
+
+.logo {
+    color: #aaa47d;
+    letter-spacing: 5px;
+    font-size: 14px;
+}
+
+h1 {
+    font-size: 27px;
+    letter-spacing: 3px;
+}
+
+.line {
+    border-top: 1px solid #555440;
+    margin: 25px 0;
+}
+
+.warning {
+    color: #b7a66d;
+    font-size: 14px;
+    letter-spacing: 2px;
+}
+
+input {
+    width: 90%;
+    padding: 13px;
+    margin: 20px 0;
+    background: #10120e;
+    border: 1px solid #777354;
+    color: #e5dfbd;
+    font-family: monospace;
+    font-size: 17px;
+    text-align: center;
+    outline: none;
+}
+
+button {
+    padding: 12px 35px;
+    background: #393c2d;
+    color: #e2ddc2;
+    border: 1px solid #8a8763;
+    cursor: pointer;
+    font-family: monospace;
+    letter-spacing: 2px;
+}
+
+button:hover {
+    background: #555941;
+}
+
+#status {
+    margin-top: 25px;
+    color: #88866e;
+    font-size: 12px;
+}
+
+.footer {
+    margin-top: 35px;
+    color: #656454;
+    font-size: 11px;
+}
+
+/* 首页 */
+
+#homepage {
+    display: none;
 }
 
 header {
     padding: 80px 20px 40px;
 }
 
-h1 {
+header h1 {
     font-size: 42px;
     letter-spacing: 8px;
 }
@@ -56,53 +146,146 @@ footer {
     font-size: 12px;
 }
 
+@media(max-width:600px) {
+    header h1 {
+        font-size: 30px;
+    }
+
+    .box {
+        margin: 20px;
+    }
+}
+
 </style>
 </head>
 
 <body>
 
-<header>
+<!-- 密码入口 -->
 
-<p class="subtitle">THE BACKROOMS</p>
+<div id="login">
 
-<h1>漫漫长路</h1>
+    <div class="login-box">
 
-<p class="subtitle">A LONG JOURNEY</p>
+        <p class="logo">M.E.G. DATABASE SYSTEM</p>
 
-</header>
+        <h1>AUTHORIZATION REQUIRED</h1>
 
-<div class="box">
+        <p class="warning">RESTRICTED ACCESS TERMINAL</p>
 
-<h2>档案访问终端</h2>
+        <div class="line"></div>
 
-<p>欢迎来到 M.E.G. 内部资料库。</p>
+        <p>PLEASE ENTER ACCESS CODE</p>
 
-<p>部分档案已损坏。</p>
+        <input
+            type="password"
+            id="password"
+            placeholder="ACCESS CODE"
+            autocomplete="off"
+        >
 
-<p>部分资料仍处于封存状态。</p>
+        <br>
 
-<p>请谨慎查阅。</p>
+        <button onclick="login()">AUTHENTICATE</button>
+
+        <p id="status">STATUS: AWAITING AUTHORIZATION</p>
+
+        <div class="line"></div>
+
+        <p class="footer">
+            M.E.G. INTERNAL NETWORK<br>
+            UNAUTHORIZED ACCESS IS PROHIBITED
+        </p>
+
+    </div>
 
 </div>
 
-<div class="box">
 
-<h2>资料索引</h2>
+<!-- 原有首页 -->
 
-<p><a href="archive.html">M.E.G. 档案库</a></p>
+<div id="homepage">
 
-<p><a href="uec.html">U.E.C. 数据库</a></p>
+    <header>
 
-<p><a href="puzzle.html">解谜终端</a></p>
+        <p class="subtitle">THE BACKROOMS</p>
+
+        <h1>漫漫长路</h1>
+
+        <p class="subtitle">A LONG JOURNEY</p>
+
+    </header>
+
+    <div class="box">
+
+        <h2>档案访问终端</h2>
+
+        <p>欢迎来到 M.E.G. 内部资料库。</p>
+
+        <p>部分档案已损坏。</p>
+
+        <p>部分资料仍处于封存状态。</p>
+
+        <p>请谨慎查阅。</p>
+
+    </div>
+
+    <div class="box">
+
+        <h2>资料索引</h2>
+
+        <p><a href="archive.html">M.E.G. 档案库</a></p>
+
+        <p><a href="uec.html">U.E.C. 数据库</a></p>
+
+        <p><a href="puzzle.html">解谜终端</a></p>
+
+    </div>
+
+    <footer>
+        LEVEL 0 · ARCHIVE SYSTEM
+    </footer>
 
 </div>
 
-<footer>
 
-LEVEL 0 · ARCHIVE SYSTEM
+<script>
 
-</footer>
+function login() {
+
+    const password = document.getElementById("password").value;
+    const status = document.getElementById("status");
+
+    if (password.trim().toUpperCase() === "REMEMBER") {
+
+        status.style.color = "#8ebd83";
+        status.innerText = "ACCESS GRANTED";
+
+        setTimeout(function() {
+
+            document.getElementById("login").style.display = "none";
+            document.getElementById("homepage").style.display = "block";
+
+        }, 1000);
+
+    } else {
+
+        status.style.color = "#bd7770";
+        status.innerText = "ACCESS DENIED: INVALID CODE";
+
+    }
+
+}
+
+document.getElementById("password").addEventListener("keydown", function(event) {
+
+    if (event.key === "Enter") {
+        login();
+    }
+
+});
+
+</script>
 
 </body>
-
 </html>
