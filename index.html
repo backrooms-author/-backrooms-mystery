@@ -1,256 +1,132 @@
 <!DOCTYPE html>
 <html lang="zh-CN">
-
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-<title>M.E.G. DATABASE SYSTEM</title>
+<title>ACCESS TERMINAL</title>
 
 <style>
-
 * {
     box-sizing: border-box;
 }
 
 body {
-    background: #11130f;
-    color: #d6d2b8;
-    font-family: "Courier New", monospace;
     margin: 0;
-    text-align: center;
-}
-
-/* 密码入口 */
-
-#login {
     min-height: 100vh;
+    background: #171713;
+    color: #ded8bd;
+    font-family: "Courier New", "Microsoft YaHei", monospace;
     display: flex;
     justify-content: center;
     align-items: center;
-    padding: 20px;
 }
 
 .login-box {
-    width: 100%;
-    max-width: 520px;
-    padding: 45px 30px;
-    background: #1b1e18;
-    border: 1px solid #68664c;
-    box-shadow: 0 0 30px #000;
+    width: 90%;
+    max-width: 460px;
+    padding: 45px 35px;
+    background: #25251e;
+    border: 1px solid #625e48;
+    text-align: center;
 }
 
 .logo {
-    color: #aaa47d;
+    color: #99947f;
     letter-spacing: 5px;
-    font-size: 14px;
+    font-size: 13px;
+    margin-bottom: 35px;
 }
 
 h1 {
-    font-size: 27px;
-    letter-spacing: 3px;
-}
-
-.line {
-    border-top: 1px solid #555440;
-    margin: 25px 0;
-}
-
-.warning {
-    color: #b7a66d;
-    font-size: 14px;
-    letter-spacing: 2px;
-}
-
-input {
-    width: 90%;
-    padding: 13px;
-    margin: 20px 0;
-    background: #10120e;
-    border: 1px solid #777354;
-    color: #e5dfbd;
-    font-family: monospace;
-    font-size: 17px;
-    text-align: center;
-    outline: none;
-}
-
-button {
-    padding: 12px 35px;
-    background: #393c2d;
-    color: #e2ddc2;
-    border: 1px solid #8a8763;
-    cursor: pointer;
-    font-family: monospace;
-    letter-spacing: 2px;
-}
-
-button:hover {
-    background: #555941;
-}
-
-#status {
-    margin-top: 25px;
-    color: #88866e;
-    font-size: 12px;
-}
-
-.footer {
-    margin-top: 35px;
-    color: #656454;
-    font-size: 11px;
-}
-
-/* 首页 */
-
-#homepage {
-    display: none;
-}
-
-header {
-    padding: 80px 20px 40px;
-}
-
-header h1 {
-    font-size: 42px;
-    letter-spacing: 8px;
+    font-size: 25px;
+    letter-spacing: 4px;
+    font-weight: normal;
 }
 
 .subtitle {
     color: #99947f;
-    letter-spacing: 4px;
-}
-
-.box {
-    max-width: 700px;
-    margin: 30px auto;
-    padding: 30px;
-    background: #25251e;
-    border: 1px solid #625e48;
-}
-
-a {
-    color: #d5c99c;
-    text-decoration: none;
-    margin: 12px;
-}
-
-a:hover {
-    color: white;
-}
-
-footer {
-    margin-top: 100px;
-    padding: 30px;
-    color: #777;
     font-size: 12px;
+    margin-bottom: 35px;
 }
 
-@media(max-width:600px) {
-    header h1 {
-        font-size: 30px;
-    }
-
-    .box {
-        margin: 20px;
-    }
+input {
+    width: 100%;
+    padding: 13px;
+    background: #171713;
+    border: 1px solid #625e48;
+    color: #ded8bd;
+    font-size: 16px;
+    text-align: center;
+    outline: none;
+    letter-spacing: 3px;
 }
 
+input:focus {
+    border-color: #b5a979;
+}
+
+button {
+    width: 100%;
+    margin-top: 18px;
+    padding: 13px;
+    background: #625e48;
+    border: none;
+    color: #eee7ce;
+    font-size: 14px;
+    letter-spacing: 3px;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #827957;
+}
+
+#status {
+    min-height: 20px;
+    margin-top: 22px;
+    font-size: 12px;
+    letter-spacing: 2px;
+}
+
+.footer {
+    margin-top: 40px;
+    color: #666456;
+    font-size: 10px;
+    letter-spacing: 2px;
+}
 </style>
 </head>
 
 <body>
 
-<!-- 密码入口 -->
+<div class="login-box">
 
-<div id="login">
+    <div class="logo">M.E.G. DATABASE</div>
 
-    <div class="login-box">
+    <h1>ACCESS TERMINAL</h1>
 
-        <p class="logo">M.E.G. DATABASE SYSTEM</p>
+    <div class="subtitle">
+        AUTHORIZED PERSONNEL ONLY
+    </div>
 
-        <h1>AUTHORIZATION REQUIRED</h1>
+    <input
+        type="password"
+        id="password"
+        placeholder="ENTER ACCESS CODE"
+        autocomplete="off"
+    >
 
-        <p class="warning">RESTRICTED ACCESS TERMINAL</p>
+    <button onclick="login()">VERIFY</button>
 
-        <div class="line"></div>
+    <div id="status"></div>
 
-        <p>PLEASE ENTER ACCESS CODE</p>
-
-        <input
-            type="password"
-            id="password"
-            placeholder="ACCESS CODE"
-            autocomplete="off"
-        >
-
-        <br>
-
-        <button onclick="login()">AUTHENTICATE</button>
-
-        <p id="status">STATUS: AWAITING AUTHORIZATION</p>
-
-        <div class="line"></div>
-
-        <p class="footer">
-            M.E.G. INTERNAL NETWORK<br>
-            UNAUTHORIZED ACCESS IS PROHIBITED
-        </p>
-
+    <div class="footer">
+        LEVEL 0 · INTERNAL SYSTEM
     </div>
 
 </div>
-
-
-<!-- 原有首页 -->
-
-<div id="homepage">
-
-    <header>
-
-        <p class="subtitle">THE BACKROOMS</p>
-
-        <h1>漫漫长路</h1>
-
-        <p class="subtitle">A LONG JOURNEY</p>
-
-    </header>
-
-    <div class="box">
-
-        <h2>档案访问终端</h2>
-
-        <p>欢迎来到 M.E.G. 内部资料库。</p>
-
-        <p>部分档案已损坏。</p>
-
-        <p>部分资料仍处于封存状态。</p>
-
-        <p>请谨慎查阅。</p>
-
-    </div>
-
-    <div class="box">
-
-        <h2>资料索引</h2>
-
-        <p><a href="archive.html">M.E.G. 档案库</a></p>
-
-        <p><a href="uec.html">U.E.C. 数据库</a></p>
-
-        <p><a href="puzzle.html">解谜终端</a></p>
-
-    </div>
-
-    <footer>
-        LEVEL 0 · ARCHIVE SYSTEM
-    </footer>
-
-</div>
-
 
 <script>
-
 function login() {
 
     const password = document.getElementById("password").value;
@@ -262,10 +138,7 @@ function login() {
         status.innerText = "ACCESS GRANTED";
 
         setTimeout(function() {
-
-            document.getElementById("login").style.display = "none";
-            document.getElementById("homepage").style.display = "block";
-
+            window.location.href = "home.html";
         }, 1000);
 
     } else {
@@ -274,17 +147,13 @@ function login() {
         status.innerText = "ACCESS DENIED: INVALID CODE";
 
     }
-
 }
 
 document.getElementById("password").addEventListener("keydown", function(event) {
-
     if (event.key === "Enter") {
         login();
     }
-
 });
-
 </script>
 
 </body>
